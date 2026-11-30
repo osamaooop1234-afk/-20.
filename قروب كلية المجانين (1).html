@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قروب كلية المجانين</title>
+<style>
+:root{--paper:#eef3ef;--card:#fff;--ink:#10291f;--muted:#52665c;--blue:#1b6b49;--mark:#e8f24c;--line:#cfdcd3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:17px}
+a,button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{position:relative;overflow:hidden;color:#fff;padding:48px 0 150px;background:linear-gradient(180deg,#14543a,#2f8a5f)}
+header .wrap{position:relative;z-index:1}
+.trees{position:absolute;inset:auto 0 0 0;width:100%;height:100%}
+header h1{font-size:clamp(1.8rem,6.5vw,3rem);line-height:1.25;font-weight:800}
+header h1 mark{background:var(--mark);color:var(--ink);padding:0 .25em;border-radius:4px}
+header p{margin-top:10px;opacity:.9;max-width:34em}
+.by{display:inline-block;margin-top:10px;font-size:.95rem;opacity:.95}
+.site{display:inline-block;margin:16px 0 0 10px;background:var(--mark);color:var(--ink);padding:8px 20px;border-radius:8px;font-weight:700;text-decoration:none}
+nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:12px 14px;text-decoration:none;white-space:nowrap;color:var(--muted);font-weight:600}
+section{padding:34px 0 6px}
+h2{font-size:1.5rem;margin-bottom:14px}
+.today{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:18px}
+.today .day{font-weight:800;font-size:1.2rem}
+.lec{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lec:first-of-type{border-top:0}
+.lec time{min-width:96px;color:var(--muted)}
+.lec b{display:block}
+.lec small{color:var(--muted)}
+.lec.now{background:var(--mark);margin:0 -10px;padding:12px 10px;border-radius:6px}
+.lec.now time,.lec.now small{color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 16px}
+.news{list-style:none;padding:0}
+.news li{background:var(--card);border-inline-start:5px solid var(--blue);border-radius:6px;padding:12px 16px;margin-bottom:10px}
+.news time{color:var(--muted);font-size:.9rem}
+.res{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.res span{color:var(--muted);white-space:nowrap}
+.res a{color:var(--blue);font-weight:700}
+.empty{color:var(--muted);padding:14px 0}
+.contact{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.contact div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.contact b{display:block}
+.copy{margin-top:6px;border:1px solid var(--blue);background:none;color:var(--blue);padding:4px 12px;border-radius:6px;cursor:pointer}
+footer{margin-top:40px;padding:22px 0;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.editbtn{border:1px solid var(--blue);background:var(--blue);color:#fff;padding:6px 16px;border-radius:8px;cursor:pointer;font-weight:700}
+@media (max-width:520px){.lec{flex-direction:column;align-items:flex-start;gap:0}.res{flex-direction:column;gap:0}}
+body.locked>*:not(#lock){display:none}
+#lock{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,#14543a,#2f8a5f)}
+body.locked #lock{display:flex}
+#lockForm{background:var(--card);border-radius:12px;padding:26px 22px;width:100%;max-width:360px;text-align:center}
+#lockForm p{color:var(--muted);margin-bottom:14px}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+#lockForm input{text-align:center;margin-bottom:10px}
+.pbtn{width:100%;padding:10px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.err{color:#b3261e;min-height:1.6em;margin-top:8px}
+/* ===== محرر الموقع ===== */
+#ed{position:fixed;inset:0;background:rgba(16,41,31,.6);z-index:20;overflow:auto;padding:14px;display:none}
+#ed.on{display:block}
+.edbox{max-width:860px;margin:0 auto;background:var(--card);border-radius:12px;padding:16px}
+.edbar{position:sticky;top:-16px;background:var(--card);padding:10px 0;display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);z-index:2}
+.edbar button,.add,.del,.sm{border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700}
+.save{background:var(--blue);color:#fff}.close{background:#e3e9e5}
+.add{background:var(--mark);margin-top:6px}.del{background:#f6d5d2;color:#8a1c14;padding:6px 10px}.sm{background:#e3e9e5;margin:6px 0 0 6px}
+.edbox h3{margin:18px 0 8px;font-size:1.15rem}
+.edbox label{display:block;margin-top:8px;color:var(--muted);font-size:.9rem}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;padding:8px;background:var(--paper);border-radius:8px}
+.row input{flex:1 1 110px;width:auto}
+</style>
+</head>
+<body class="locked">
+<div id="lock"><div id="lockForm">
+<h2>قروب الكلية</h2><p>أدخل كلمة السر للدخول</p>
+<input type="password" id="pw" autocomplete="off" aria-label="كلمة السر">
+<button type="button" class="pbtn" id="pwBtn">دخول</button><div class="err" id="pwErr" role="alert"></div>
+</div></div>
+<header><svg class="trees" id="trees" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wrap">
+<h1>قروب <mark id="gname"></mark></h1>
+<p id="gdesc"></p>
+<div class="by" id="by1"></div><br>
+<a class="site" id="siteLink" target="_blank" rel="noopener">موقع الكلية</a>
+</div></header>
+<nav><div class="wrap">
+<a href="#today">اليوم</a><a href="#week">الجدول</a><a href="#news">الإعلانات</a><a href="#files">الملفات</a><a href="#contact">التواصل</a>
+</div></nav>
+<main class="wrap">
+<section id="today"><h2>محاضرات اليوم</h2><div class="today" id="todayBox"></div></section>
+<section id="week"><h2>الجدول الأسبوعي</h2><div class="tabs" id="dayTabs"></div><div class="panel" id="dayList"></div></section>
+<section id="news"><h2>الإعلانات</h2><ul class="news" id="newsList"></ul></section>
+<section id="files"><h2>الملفات والمراجع</h2><div class="tabs" id="subTabs"></div><div class="panel" id="resList"></div></section>
+<section id="contact"><h2>التواصل</h2><div class="contact" id="contactBox"></div></section>
+</main>
+<footer><div class="wrap"><span id="by2"></span><button class="editbtn" id="editBtn" type="button">✎ تعديل الموقع</button></div></footer>
+<div id="ed"></div>
+
+<script>
+const DEF={
+  password:"1234",
+  admin:"admin123",
+  site:"https://example.com",
+  name:"كلية المجانين",
+  desc:"الجدول والإعلانات والملفات في مكان واحد.",
+  designer:"أسامه محمد عمر",
+  schedule:{
+    0:[["08:00","09:30","الرياضيات 1","قاعة 101","د. أحمد"],["10:00","11:30","البرمجة","معمل 3","د. سارة"]],
+    1:[["09:00","10:30","الفيزياء","قاعة 205","د. خالد"],["12:00","13:30","اللغة الإنجليزية","قاعة 110","أ. ليلى"]],
+    2:[["08:00","09:30","الرياضيات 1","قاعة 101","د. أحمد"],["11:00","12:30","مهارات التواصل","قاعة 301","أ. نورة"]],
+    3:[["09:00","11:00","البرمجة (عملي)","معمل 3","م. فهد"]],
+    4:[["10:00","11:30","الفيزياء","قاعة 205","د. خالد"]]
+  },
+  news:[
+    ["2026-12-03","اختبار قصير في الرياضيات يوم الأحد القادم، يشمل الفصل الثالث."],
+    ["2026-12-01","تم تغيير قاعة البرمجة إلى معمل 3."],
+    ["2026-11-28","آخر موعد لتسليم واجب الفيزياء يوم الخميس."]
+  ],
+  files:[
+    ["الرياضيات 1","ملخص الفصل الأول والثاني","PDF",""],
+    ["الرياضيات 1","نماذج اختبارات سابقة","PDF",""],
+    ["البرمجة","تمارين المعمل الأسبوع 5","ZIP",""],
+    ["الفيزياء","شرح قوانين الحركة","PDF",""],
+    ["اللغة الإنجليزية","قائمة مفردات الوحدة 4","DOC",""]
+  ],
+  contact:[["مسؤول الدفعة","ahmed@example.com"],["قروب واتساب","+966 5X XXX XXXX"],["قناة تيليجرام","@your_group"]]
+};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let DATA=clone(DEF);
+try{const s=localStorage.getItem("gdata");if(s)DATA=Object.assign(DATA,JSON.parse(s))}catch(e){}
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const $=id=>document.getElementById(id);
+const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e};
+const toMin=s=>{const [h,m]=String(s).split(":").map(Number);return h*60+m};
+const norm=v=>String(v).trim().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+
+/* أشجار الخلفية */
+(function(){let s="";for(let i=0;i<26;i++){const x=i*48+(i%3)*9,h=70+(i*37%70),f=i%2?"#0d3325":"#2c8a5f";
+s+=`<rect x="${x-3}" y="${290-h/3}" width="7" height="${h/3+12}" fill="${f}"/>`;
+for(let k=0;k<3;k++){const y=290-h/3-k*h/4,w=h*.4+k*14;s+=`<polygon points="${x},${y-h*.5} ${x-w},${y} ${x+w},${y}" fill="${f}" opacity="${i%2?1:.55}"/>`}}
+$("trees").innerHTML=s+'<rect y="286" width="1200" height="14" fill="#0d3325"/>'})();
+
+let curDay=Math.min(new Date().getDay(),4),curSub="الكل";
+function lecRow(l,now){
+  const r=mk("div","lec"+(now?" now":""));
+  r.append(mk("time","",l[0]+" – "+l[1]));
+  const d=mk("div");d.append(mk("b","",l[2]),mk("small","",(l[3]||"")+" • "+(l[4]||"")));
+  r.append(d);return r;
+}
+function showToday(){
+  const box=$("todayBox");box.textContent="";
+  const n=new Date(),d=n.getDay(),mins=n.getHours()*60+n.getMinutes();
+  box.append(mk("div","day",DAYS[d]));
+  const list=DATA.schedule[d];
+  if(!list||!list.length){box.append(mk("div","empty","لا توجد محاضرات اليوم."));return}
+  list.forEach(l=>box.append(lecRow(l,mins>=toMin(l[0])&&mins<=toMin(l[1]))));
+}
+function showDay(d){
+  curDay=d;$("dayTabs").textContent="";
+  for(let i=0;i<5;i++){const b=mk("button","tab",DAYS[i]);b.setAttribute("aria-pressed",i===d);b.onclick=()=>showDay(i);$("dayTabs").append(b)}
+  const p=$("dayList");p.textContent="";
+  const list=DATA.schedule[d];
+  if(!list||!list.length){p.append(mk("div","empty","لا توجد محاضرات في هذا اليوم."));return}
+  list.forEach(l=>p.append(lecRow(l,false)));
+}
+function showNews(){
+  const u=$("newsList");u.textContent="";
+  DATA.news.forEach(n=>{
+    const li=mk("li");const dt=new Date(n[0]);
+    li.append(mk("time","",isNaN(dt)?n[0]:dt.toLocaleDateString("ar-SA-u-ca-gregory",{day:"numeric",month:"long"})),mk("div","",n[1]));u.append(li);
+  });
+}
+function showFiles(s){
+  curSub=s;const subs=["الكل",...new Set(DATA.files.map(f=>f[0]))];
+  if(!subs.includes(s))s=curSub="الكل";
+  $("subTabs").textContent="";
+  subs.forEach(x=>{const b=mk("button","tab",x);b.setAttribute("aria-pressed",x===s);b.onclick=()=>showFiles(x);$("subTabs").append(b)});
+  const p=$("resList");p.textContent="";
+  DATA.files.filter(f=>s==="الكل"||f[0]===s).forEach(f=>{
+    const r=mk("div","res");let t;
+    if(f[3]){t=mk("a","",f[1]);t.href=f[3];t.target="_blank";t.rel="noopener"}else t=mk("div","",f[1]);
+    r.append(t,mk("span","",f[0]+" • "+f[2]));p.append(r);
+  });
+}
+function showContact(){
+  const box=$("contactBox");box.textContent="";
+  DATA.contact.forEach(c=>{
+    const d=mk("div");d.append(mk("b","",c[0]),mk("span","",c[1]));
+    const b=mk("button","copy","نسخ");
+    b.onclick=()=>{const done=()=>{b.textContent="تم النسخ";setTimeout(()=>b.textContent="نسخ",1500)};
+      try{navigator.clipboard.writeText(c[1]).then(done,done)}catch(e){done()}};
+    d.append(mk("div"),b);box.append(d);
+  });
+}
+function render(){
+  $("gname").textContent=DATA.name;$("gdesc").textContent=DATA.desc;
+  document.title="قروب "+DATA.name;$("siteLink").href=DATA.site;
+  const by=DATA.designer?"تصميم: "+DATA.designer:"";$("by1").textContent=by;$("by2").textContent=by;
+  showToday();showDay(curDay);showNews();showFiles(curSub);showContact();
+}
+render();setInterval(showToday,60000);
+
+/* الدخول */
+function unlock(){document.body.classList.remove("locked")}
+try{if(sessionStorage.getItem("ok")==="1")unlock()}catch(e){}
+function tryLogin(){
+  const btn=$("pwBtn");if(btn.disabled)return;
+  const ok=norm($("pw").value)===norm(DATA.password);
+  btn.disabled=true;btn.style.opacity=".75";btn.textContent="جاري التحقق...";$("pwErr").textContent="";
+  setTimeout(()=>{
+    btn.disabled=false;btn.style.opacity="";btn.textContent="دخول";
+    if(ok){try{sessionStorage.setItem("ok","1")}catch(x){}unlock()}
+    else{$("pwErr").textContent="كلمة مرور غير صحيحة";$("pw").value="";$("pw").focus()}
+  },2000);
+}
+$("pwBtn").onclick=tryLogin;
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin()});
+
+/* المحرر */
+const ed=$("ed");
+function closeEd(){ed.classList.remove("on");ed.textContent=""}
+function openEd(){
+  ed.textContent="";ed.classList.add("on");
+  const box=mk("div","edbox");ed.append(box);
+  box.append(mk("h3","","تسجيل دخول المحرر"));
+  const i=mk("input");i.type="password";i.placeholder="كلمة سر التعديل";
+  const er=mk("div","err");const go=mk("button","pbtn","دخول");go.style.marginTop="8px";
+  const cl=mk("button","sm","إلغاء");cl.onclick=closeEd;
+  const chk=()=>{if(norm(i.value)===norm(DATA.admin))buildEd();else{er.textContent="كلمة سر التعديل غير صحيحة";i.value=""}};
+  go.onclick=chk;i.addEventListener("keydown",e=>{if(e.key==="Enter")chk()});
+  box.append(i,go,er,cl);i.focus();
+}
+function listEd(box,title,arr,labels){
+  box.append(mk("h3","",title));
+  const wrap=mk("div");box.append(wrap);
+  const draw=()=>{wrap.textContent="";arr.forEach((row,i)=>{
+    const r=mk("div","row");
+    labels.forEach((lb,j)=>{const inp=mk("input");inp.placeholder=lb;inp.setAttribute("aria-label",lb);inp.value=row[j]||"";inp.oninput=()=>row[j]=inp.value;r.append(inp)});
+    const x=mk("button","del","حذف");x.onclick=()=>{arr.splice(i,1);draw()};r.append(x);wrap.append(r)})};
+  const add=mk("button","add","+ إضافة");add.onclick=()=>{arr.push(labels.map(()=>""));draw()};
+  box.append(add);draw();
+}
+function buildEd(){
+  ed.textContent="";let draft=clone(DATA);
+  const box=mk("div","edbox");ed.append(box);
+  const bar=mk("div","edbar");bar.append(mk("b","","تعديل الموقع"));
+  const sv=mk("button","save","حفظ");const cl=mk("button","close","إغلاق");
+  const bt=mk("div");bt.style.display="flex";bt.style.gap="8px";bt.append(sv,cl);bar.append(bt);box.append(bar);
+  const body=mk("div");box.append(body);
+  const draw=()=>{
+    body.textContent="";
+    [["name","اسم الكلية"],["desc","الوصف تحت العنوان"],["site","رابط موقع الكلية"],["designer","اسم المصمم"],["password","كلمة سر دخول الموقع"],["admin","كلمة سر التعديل"]].forEach(([k,lb])=>{
+      body.append(mk("label","",lb));const inp=mk("input");inp.value=draft[k]||"";inp.oninput=()=>draft[k]=inp.value;body.append(inp)});
+    for(let d=0;d<5;d++){if(!draft.schedule[d])draft.schedule[d]=[];listEd(body,"محاضرات "+DAYS[d],draft.schedule[d],["من 08:00","إلى 09:30","المادة","القاعة","المدرس"])}
+    listEd(body,"الإعلانات",draft.news,["التاريخ 2026-12-03","نص الإعلان"]);
+    listEd(body,"الملفات",draft.files,["المادة","اسم الملف","النوع PDF","رابط التحميل (اختياري)"]);
+    listEd(body,"التواصل",draft.contact,["العنوان","القيمة"]);
+    body.append(mk("h3","","نسخ احتياطي"));
+    const ta=mk("textarea");ta.rows=6;ta.dir="ltr";body.append(ta);
+    const ex=mk("button","sm","عرض البيانات للنسخ");ex.onclick=()=>{ta.value=JSON.stringify(draft)};
+    const im=mk("button","sm","استيراد من النص");im.onclick=()=>{try{draft=Object.assign(clone(DEF),JSON.parse(ta.value));draw()}catch(e){alert("النص غير صالح")}};
+    const rs=mk("button","sm","استرجاع الأصل");rs.onclick=()=>{draft=clone(DEF);draw()};
+    body.append(ex,im,rs);
+  };
+  sv.onclick=()=>{
+    DATA=draft;let ok=true;
+    try{localStorage.setItem("gdata",JSON.stringify(DATA))}catch(e){ok=false}
+    render();closeEd();if(!ok)alert("تم التعديل لكن تعذّر الحفظ في المتصفح، انسخ البيانات احتياطياً.");
+  };
+  cl.onclick=closeEd;draw();
+}
+$("editBtn").onclick=openEd;
+</script>
+</body>
+</html>
